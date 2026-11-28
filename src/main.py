@@ -52,6 +52,9 @@ def main():
                 
             resposta = st.write_stream(awnser_stream(llm, prompt, contexto_chunks))
             status.update(label="Resposta gerada",  state="complete", expanded=False)
+            with st.expander("Fontes consultadas"):
+                for c in contexto_chunks:
+                    st.markdown(f"- **{c['fonte']}** *(similaridade: {c['similaridade']}%)*")
 
         st.session_state.messages.append({"role": "assistant", "content": resposta})
 

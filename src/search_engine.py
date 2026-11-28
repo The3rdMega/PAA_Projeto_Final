@@ -28,7 +28,11 @@ class RAGSearchEngine:
         # 2. Carrega os textos correspondentes para a memória
         with open(CHUNKS_FILE, "r", encoding="utf-8") as f:
             for line in f:
-                self.chunks_data.append(json.loads(line)["text"])
+                data = json.loads(line)
+                self.chunks_data.append({
+                    "texto": data["text"],
+                    "fonte": data.get("source", "Documento desconhecido")
+                })
                 
         print(f"Dados carregados. Construindo grafo HNSW para {num_elements} vetores...")
         
@@ -70,7 +74,8 @@ class RAGSearchEngine:
             # A distância de cosseno varia de 0 (idêntico) a 2 (oposto). Similaridade é 1 - distância.
             similarity = 1 - distances[0][i] 
             results.append({
-                "texto": self.chunks_data[idx],
+                "texto": self.chunks_data[idx]["texto"],
+                "fonte": self.chunks_data[idx]["fonte"],
                 "similaridade": round(similarity * 100, 2)
             })
             
