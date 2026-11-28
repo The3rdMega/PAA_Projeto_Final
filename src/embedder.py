@@ -5,7 +5,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 # Configurações de Arquivos
-INPUT_FILE = "data/raw/corpus_10gb.txt"
+INPUT_FILE = "data/raw/corpus_programacao.txt"
 OUTPUT_EMBEDDINGS = "data/processed/embeddings.npy"
 OUTPUT_CHUNKS = "data/processed/chunks.jsonl"
 
