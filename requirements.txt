@@ -4,3 +4,8 @@ datasets
 hnswlib
 numpy
 ollama
+scipy
+gensim
+matplotlib
+psutil
+streamlit
