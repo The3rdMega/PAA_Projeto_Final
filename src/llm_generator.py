@@ -42,7 +42,7 @@ class RAGLLM:
             think=False,
             stream=True,
             options={
-                "temperature": 0.1,
+                "temperature": 0.0,
                 "top_p": 0.9,
             }
         )
