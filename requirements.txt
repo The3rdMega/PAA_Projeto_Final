@@ -4,3 +4,5 @@ datasets
 hnswlib
 numpy
 ollama
+langchain-openai
+ragas>=0.4.4,<1.0

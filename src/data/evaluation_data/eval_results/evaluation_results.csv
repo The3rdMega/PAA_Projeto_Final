@@ -1,0 +1,51 @@
+user_input,faithfulness,answer_relevancy,answer_correctness,context_precision,context_recall
+O que é um algoritmo?,0.9166666666666666,0.7002627469615837,0.28338603831202497,0.8666666666377778,1.0
+Quais características um algoritmo deve ter?,0.6923076923076923,0.9829723036380029,0.8450138629516258,0.8333333332916666,1.0
+Qual é a diferença entre um algoritmo e um programa de computador?,0.7272727272727273,0.9999996570248268,0.546444312390277,0.9999999999666667,1.0
+Quais recursos são estudados na análise de algoritmos?,1.0,0.9908387784288629,0.8566123431358837,0.9999999999666667,1.0
+O que é pseudocódigo?,0.5833333333333334,0.8344680654176986,0.20716479003570848,0.9999999999,1.0
+O que o VisuAlg permite fazer com algoritmos?,0.75,0.7314664876915641,0.2843506910695376,0.49999999995,1.0
+Qual a diferença entre algoritmos recursivos e iterativos?,0.5882352941176471,0.9733421564174782,0.18773987200295772,0.99999999995,0.5
+Qual é a diferença entre algoritmos seriais e paralelos?,0.7692307692307693,0.9999995868697797,0.6514423581578968,0.6999999999766667,1.0
+O que caracteriza a estratégia de divisão e conquista?,0.0,0.0,0.056006517557042834,0.0,0.5
+Para que serve a programação dinâmica?,1.0,0.8891741528288158,0.6954179592231855,0.8333333332916666,1.0
+Como um algoritmo ganancioso difere da programação dinâmica?,0.52,0.9318842417796828,0.11015370866358373,0.0,0.0
+Para que pode ser usado um algoritmo de exploração de grafos?,1.0,0.801377690298222,0.6828898281205666,0.99999999998,1.0
+O que são tradutores de programas e como o corpus denomina suas linguagens?,0.5,0.687886510246105,0.4720239202964702,0.7555555555303703,1.0
+Quando não é necessário traduzir um programa fonte?,0.75,0.9999997787213054,0.6687048205635021,0.49999999995,1.0
+Qual a diferença entre tradução e interpretação?,1.0,0.9148912999585055,0.4706474282875398,0.9999999999,1.0
+Quais são as duas etapas da tradução de um programa?,0.8,0.9067839218546366,0.5503545353062848,0.9999999999,1.0
+Qual é a diferença entre um montador e um compilador?,0.0,0.0,0.036500181975472876,0.0,0.5
+O que ocorre na análise léxica de um compilador?,0.9545454545454546,0.7961727987747782,0.1419390624947711,0.5888888888692593,1.0
+Qual é a função da análise sintática?,0.9166666666666666,0.8985406465280154,0.13973572508938586,0.4166666666458333,0.0
+O que a análise semântica verifica no exemplo A = B + 4?,0.0,0.0,0.07235177807035086,0.0,1.0
+O que acontece na etapa de geração de código?,0.46153846153846156,0.8954652174457675,0.1263074675487681,0.0,0.0
+Qual é o objetivo do otimizador de código citado no corpus?,0.0,0.0,0.05347744880510523,0.0,0.0
+Como o corpus descreve o mapeamento feito durante a montagem?,0.0,0.0,0.06650723482566533,0.9999999999,1.0
+"Por que alguém escolheria programar em linguagem de montagem, apesar de ser mais difícil?",0.6666666666666666,0.8425080591244517,0.5149938370541642,0.7499999999625,1.0
+Por que muitos montadores fazem duas passagens pelo programa?,0.0,0.0,0.06438744239985418,0.0,0.0
+Qual é a função do ligador?,0.6,0.0,0.07944920352355479,0.0,0.0
+O que faz o carregador e o que significa carregamento com relocação?,1.0,0.8246314834833751,0.5282238265393729,0.9999999999,1.0
+"Quais estratégias um interpretador pode usar, segundo o corpus?",1.0,0.0,0.1360750227892774,0.0,0.0
+Qual a definição de um banco de dados?,0.5,0.6098701789379336,0.2738486822268009,0.5833333333041666,1.0
+Quando surgiram os SGBDs e quando os relacionais passaram a dominar o mercado?,0.8571428571428571,0.7631770332874352,0.38737938343568384,0.9999999999,1.0
+Quais as principais dificuldades dos sistemas que armazenavam dados em arquivos por aplicação?,1.0,0.9966926203727019,0.26718267991165545,0.8666666666377778,1.0
+Quais modelos de banco de dados o texto enumera?,0.6666666666666666,0.8632851039917946,0.9223370491845482,0.49999999995,1.0
+Quais são os três componentes principais de uma base de dados relacional?,1.0,0.9999288899420854,0.9283570035629488,0.3333333333,1.0
+Quais as vantagens da flexibilidade das bases relacionais?,0.5454545454545454,0.9976195189536655,0.12148354121797242,0.0,1.0
+O que é uma transação e quais são as propriedades ACID listadas?,0.8823529411764706,0.6157411117883973,0.12992419518870937,0.0,0.0
+O que significa atomicidade em uma transação?,0.0,0.0,0.046935819465593394,0.0,0.0
+O que significa consistência em uma transação?,1.0,0.8346715261528463,0.3276974270375205,0.3333333333,1.0
+Como o texto descreve isolamento e durabilidade?,0.0,0.0,0.05791692013907017,0.0,0.0
+O que é controle de concorrência e que propriedade relacionada à execução o corpus menciona?,0.7142857142857143,0.0,0.08196122836179125,0.9999999999,0.5
+Que medida é recomendada para reduzir o risco de injeção de SQL?,0.6666666666666666,0.9884325910457715,0.27982762714252896,0.9999999999,1.0
+O que é uma expressão regular?,1.0,0.8402485076937655,0.3061979410264024,0.4499999999775,1.0
+Quais os principais usos de expressões regulares na programação?,0.8181818181818182,0.9893829238227743,0.898965773869565,0.699999999965,1.0
+O que é o FTP e em que protocolo de transporte ele se baseia?,1.0,0.7207259467668816,0.3333817213391855,0.249999999975,1.0
+Quais portas o texto associa às conexões de controle e de dados do FTP?,0.7,0.0,0.1578662315421022,0.699999999965,0.0
+Qual é a diferença entre os modos ativo e passivo do FTP?,0.7272727272727273,0.9594491721371675,0.4767346601813713,0.49999999995,0.5
+Quais são os modos de transferência de dados FTP?,0.8181818181818182,0.9588406063303135,0.43459344529593685,0.9999999999,0.6666666666666666
+Para que servem os comandos FTP get e put?,1.0,0.8197092677045239,0.7655833089552245,0.94999999997625,1.0
+Qual a diferença de escopo entre FreeBSD e Linux?,0.8095238095238095,0.868423835881346,0.4878241580111238,0.8333333332916666,1.0
+O que é o Sistema de Ports do FreeBSD?,1.0,0.9999996619942805,0.46724617981668004,0.9999999999,1.0
+Quais os principais mecanismos de recuperação de bancos de dados?,0.5357142857142857,0.9772537364266377,0.8291441515456325,0.6999999999766667,1.0
