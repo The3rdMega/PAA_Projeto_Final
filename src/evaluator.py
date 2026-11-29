@@ -8,14 +8,15 @@ from ragas.evaluation import evaluate
 from ragas.metrics.collections import Faithfulness, AnswerRelevancy, AnswerCorrectness, ContextPrecision, ContextRecall
 from openai import AsyncOpenAI
 from datasets import Dataset
-from main import load_resources, awnser_stream
+from main import load_resources, awnser_stream, _data_version
 
+ALGORITHM = os.environ.get("RAG_ALGORITHM", "sbert_hnsw")
 EMBEDDINGS_FILE = "data/processed/embeddings.npy"
 EVAL_DATASET_FILE = "data/processed/eval_dataset.csv"
-RESULTS_FILE = "data/processed/evaluation_results.csv"
+RESULTS_FILE = "data/processed/evaluation_results_{ALGORITHM}.csv"
 
 
-llm = load_resources(os.path.getmtime(EMBEDDINGS_FILE))
+llm = load_resources("sbert_hnsw",os.path.getmtime(EMBEDDINGS_FILE))
 dataset = pd.read_csv("./data/processed/eval_dataset.csv")
 
 # Geração de respostas individuais com RAG para avaliação
@@ -55,7 +56,7 @@ def populate_eval_dict(llm, dataset):
     dict_df = pd.DataFrame.from_dict(dataset_dict)
     dict_df["tempo_consulta"] = tempos_consulta
     dict_df.reset_index(inplace=True, drop=True)
-    dict_df.to_csv("data/processed/eval_dataset_complete.csv")
+    dict_df.to_csv("data/processed/eval_dataset_complete_{ALGORITHM}.csv")
     
     return dataset_dict
 
@@ -85,7 +86,7 @@ def build_judge():
 
 async def run_evaluation_async():
     judge_llm, judge_embeddings = build_judge()
-    rag_llm = load_resources("sbert_hnsw",os.path.getmtime(EMBEDDINGS_FILE))
+    rag_llm = load_resources(ALGORITHM, _data_version())
     source_dataset = pd.read_csv(EVAL_DATASET_FILE)
 
     rows = create_ragas_dataset(populate_eval_dict(rag_llm, source_dataset)).to_list()
