@@ -16,7 +16,7 @@ import time
 
 import numpy as np
 
-from semantic_algorithms import JsonlTexts, Word2VecAverageRepresentation, record_offline_timing
+from semantic_algorithms import JsonlTexts, Word2VecAverageRepresentation #, record_offline_timing
 
 CHUNKS_FILE = "data/processed/chunks.jsonl"
 W2V_MODEL_FILE = "data/processed/word2vec.model"
@@ -43,8 +43,8 @@ def run_embedder_w2v(weighting="idf", epochs=5, min_count=3, window=5, remove_pc
     rep.save()                          # salva modelo + IDF + componente comum
     np.save(W2V_EMBEDDINGS_FILE, matrix)
 
-    record_offline_timing("w2v_train", rep.train_time, n_chunks=int(matrix.shape[0]))
-    record_offline_timing("w2v_vectorize", time.time() - t0, n_chunks=int(matrix.shape[0]))
+    # record_offline_timing("w2v_train", rep.train_time, n_chunks=int(matrix.shape[0]))
+    # record_offline_timing("w2v_vectorize", time.time() - t0, n_chunks=int(matrix.shape[0]))
 
     empty = int((np.linalg.norm(matrix, axis=1) == 0).sum())
     print(f"Matriz {matrix.shape} salva em {W2V_EMBEDDINGS_FILE} "
