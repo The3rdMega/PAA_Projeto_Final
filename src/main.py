@@ -1,14 +1,22 @@
 import os
 import streamlit as st
-from search_engine import RAGSearchEngine, EMBEDDINGS_FILE
+from search_engine import RAGSearchEngine, EMBEDDINGS_FILE, W2V_EMBEDDINGS_FILE
 from llm_generator import RAGLLM
+
+# Algoritmo de busca: sbert_hnsw | sbert_cosine | w2v_cosine | w2v_hnsw
+ALGORITHM = os.environ.get("RAG_ALGORITHM", "sbert_hnsw")
+
+
+def _data_version() -> float:
+    """Chave de cache: muda quando qualquer matriz de embeddings é regenerada."""
+    files = [EMBEDDINGS_FILE, W2V_EMBEDDINGS_FILE]
+    return max(os.path.getmtime(f) for f in files if os.path.exists(f))
 
 
 @st.cache_resource(show_spinner="Carregando indice...")
-def load_resources(embeddings_mtime: float):
-    #embeddings_mtime é usado coomo chave do cache
-
-    engine = RAGSearchEngine()
+def load_resources(algorithm: str, data_version: float):
+    # algorithm e data_version só servem como chave do cache
+    engine = RAGSearchEngine(algorithm=algorithm)
     engine.load_data_and_build_index()
 
     return RAGLLM(engine)
@@ -33,11 +41,13 @@ def awnser_stream(llm: RAGLLM, pergunta: str, chunks: list[dict]):
 
 def main():
     try:
-        llm = load_resources(os.path.getmtime(EMBEDDINGS_FILE))
-    except FileNotFoundError:
-        st.error("Arquivos de dados não encontrados. Execute o embedder.py primeiro!")
+        llm = load_resources(ALGORITHM, _data_version())
+    except (FileNotFoundError, ValueError):
+        st.error("Arquivos de dados não encontrados. Execute o embedder.py "
+                 "(e o embedder_w2v.py, se for usar Word2Vec) primeiro!")
         st.stop()
 
+    st.caption(f"Algoritmo de busca: {llm.search_engine.algo.label}")
     build_resources()
 
     if prompt := st.chat_input("Como posso ajuda-lo hoje ?"):
