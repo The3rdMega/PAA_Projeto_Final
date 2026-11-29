@@ -12,12 +12,13 @@ from main import load_resources, awnser_stream, _data_version
 
 ALGORITHM = os.environ.get("RAG_ALGORITHM", "sbert_hnsw")
 EMBEDDINGS_FILE = "data/processed/embeddings.npy"
-EVAL_DATASET_FILE = "data/processed/eval_dataset.csv"
-RESULTS_FILE = "data/processed/evaluation_results_{ALGORITHM}.csv"
+EVAL_DATASET_FILE = "src/data/evaluation_data/eval_sets/eval_dataset.csv"
+RESULTS_FILE = f"src/data/evaluation_data/eval_results/evaluation_results_{ALGORITHM}.csv"
+COMPLETE_DATASET_FILE = f"src/data/evaluation_data/eval_results/eval_dataset_complete_{ALGORITHM}.csv"
 
 
-llm = load_resources("sbert_hnsw",os.path.getmtime(EMBEDDINGS_FILE))
-dataset = pd.read_csv("./data/processed/eval_dataset.csv")
+# llm = load_resources("sbert_hnsw",os.path.getmtime(EMBEDDINGS_FILE))
+# dataset = pd.read_csv("./data/processed/eval_dataset.csv")
 
 # Geração de respostas individuais com RAG para avaliação
 def answer_eval_question(llm, pergunta: str):
@@ -56,7 +57,7 @@ def populate_eval_dict(llm, dataset):
     dict_df = pd.DataFrame.from_dict(dataset_dict)
     dict_df["tempo_consulta"] = tempos_consulta
     dict_df.reset_index(inplace=True, drop=True)
-    dict_df.to_csv("data/processed/eval_dataset_complete_{ALGORITHM}.csv")
+    dict_df.to_csv(COMPLETE_DATASET_FILE, index=False)
     
     return dataset_dict
 
@@ -64,6 +65,26 @@ def create_ragas_dataset(dataset_dict: dict):
     return Dataset.from_dict(dataset_dict)
 
 def build_judge():
+    if os.getenv("USE_LOCAL_JUDGE") == "1":
+        client = AsyncOpenAI(
+            base_url="http://127.0.0.1:11434/v1",
+            api_key="ollama",
+            timeout=300,
+            max_retries=2,
+        )
+        judge_llm = llm_factory(
+            model="qwen3.5:2b",
+            client=client,
+            temperature=0,
+            max_tokens=2048,
+        )
+        judge_embeddings = embedding_factory(
+            provider="openai",
+            model="nomic-embed-text",
+            client=client,
+        )
+        return judge_llm, judge_embeddings
+    
     if not os.getenv("OPENAI_API_KEY"):
         raise RuntimeError(
             "Defina a variável de ambiente OPENAI_API_KEY antes de executar a avaliação."
@@ -88,6 +109,9 @@ async def run_evaluation_async():
     judge_llm, judge_embeddings = build_judge()
     rag_llm = load_resources(ALGORITHM, _data_version())
     source_dataset = pd.read_csv(EVAL_DATASET_FILE)
+
+    if os.getenv("USE_LOCAL_JUDGE") == "1":
+        source_dataset = source_dataset.head(2)
 
     rows = create_ragas_dataset(populate_eval_dict(rag_llm, source_dataset)).to_list()
 
