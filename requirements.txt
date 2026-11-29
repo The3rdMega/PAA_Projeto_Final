@@ -6,3 +6,8 @@ numpy
 ollama
 langchain-openai
 ragas>=0.4.4,<1.0
+scipy
+gensim
+matplotlib
+psutil
+streamlit

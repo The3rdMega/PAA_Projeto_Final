@@ -85,7 +85,7 @@ def build_judge():
 
 async def run_evaluation_async():
     judge_llm, judge_embeddings = build_judge()
-    rag_llm = load_resources(os.path.getmtime(EMBEDDINGS_FILE))
+    rag_llm = load_resources("sbert_hnsw",os.path.getmtime(EMBEDDINGS_FILE))
     source_dataset = pd.read_csv(EVAL_DATASET_FILE)
 
     rows = create_ragas_dataset(populate_eval_dict(rag_llm, source_dataset)).to_list()
