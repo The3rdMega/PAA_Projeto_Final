@@ -1,0 +1,51 @@
+user_input,faithfulness,answer_relevancy,answer_correctness,context_precision,context_recall
+O que é um algoritmo?,0.8,0.7621497028308517,0.21048134258982903,0.8055555555287036,1.0
+Quais características um algoritmo deve ter?,1.0,0.9482075260225713,0.3923382993715176,0.9999999999666667,1.0
+Qual é a diferença entre um algoritmo e um programa de computador?,0.9090909090909091,1.0,0.523414878456518,0.6791666666496875,1.0
+Quais recursos são estudados na análise de algoritmos?,0.46153846153846156,0.9999997096160328,0.38134364069758925,0.99999999998,1.0
+O que é pseudocódigo?,0.875,0.6838228210868177,0.45301639460638177,0.9999999999,1.0
+O que o VisuAlg permite fazer com algoritmos?,0.17391304347826086,0.8630732688796082,0.15313102272170254,0.19999999998,1.0
+Qual a diferença entre algoritmos recursivos e iterativos?,0.9565217391304348,0.9734691712696878,0.3846810062050052,0.6999999999766667,1.0
+Qual é a diferença entre algoritmos seriais e paralelos?,0.9642857142857143,0.9759445845545439,0.48653731928718275,0.9999999999666667,1.0
+O que caracteriza a estratégia de divisão e conquista?,0.0,0.0,0.05093505553682551,0.0,0.0
+Para que serve a programação dinâmica?,0.9090909090909091,0.7628709212397875,0.34511572155749415,0.9999999999,1.0
+Como um algoritmo ganancioso difere da programação dinâmica?,0.9333333333333333,0.7919102637275325,0.3183926255735839,0.9999999999,1.0
+Para que pode ser usado um algoritmo de exploração de grafos?,0.75,0.6496373150481752,0.7506226841301975,0.6388888888675925,1.0
+O que são tradutores de programas e como são denominadas suas linguagens?,1.0,0.8733568095948362,0.5540997067951106,0.94999999997625,1.0
+Quando não é necessário traduzir um programa fonte?,0.4,0.9999996654688003,0.5964599839662282,0.9999999999,1.0
+Qual a diferença entre tradução e interpretação?,0.8571428571428571,0.838370495502016,0.4141861085206496,0.699999999965,1.0
+Quais são as duas etapas da tradução de um programa?,1.0,0.9067839218546366,0.585051240676813,0.9999999999,1.0
+Qual é a diferença entre um montador e um compilador?,0.7142857142857143,0.0,0.16685834687939058,0.0,0.5
+O que ocorre na análise léxica de um compilador?,0.7142857142857143,0.6775223031219948,0.14508209666760635,0.7499999999625,1.0
+Qual é a função da análise sintática?,0.4666666666666667,0.8478635964889278,0.14686032557018014,0.94999999997625,1.0
+O que a análise semântica verifica no exemplo A = B + 4?,0.0,0.0,0.28663749235606517,0.0,1.0
+O que acontece na etapa de geração de código?,0.8333333333333334,0.6160315301399245,0.13013609989094632,0.7499999999625,0.0
+Qual é o objetivo do otimizador de código?,1.0,0.9999997796669998,0.31427498143534555,0.99999999995,1.0
+Como é o mapeamento feito durante a montagem?,0.0,0.0,0.06650723482566533,0.0,0.0
+"Por que alguém escolheria programar em linguagem de montagem, apesar de ser mais difícil?",0.875,0.8425080591244517,0.1361307055198802,0.49999999995,1.0
+Por que muitos montadores fazem duas passagens pelo programa?,0.0,0.0,0.06438723255948976,0.249999999975,0.0
+Qual é a função do ligador no contexto da compilação?,0.0,0.8858326303822738,0.4352758077967639,0.999999999975,1.0
+O que faz o carregador e o que significa carregamento com relocação?,0.8947368421052632,0.9635685404756454,0.47241802167792757,0.7499999999625,1.0
+Quais estratégias um interpretador pode usar?,0.75,0.8654858106646911,0.5163592140967979,0.36666666664833336,1.0
+Qual a definição de um banco de dados?,0.42857142857142855,0.4657293906869897,0.14097096149759444,0.3333333333,0.0
+Quando surgiram os SGBDs e quando os relacionais passaram a dominar o mercado?,0.625,0.6876679526456488,0.34240984622241144,0.9999999999666667,0.5
+Quais as principais dificuldades dos sistemas que armazenavam dados em arquivos por aplicação?,0.7058823529411765,0.9536879848469416,0.38682617334248254,0.9166666666361111,1.0
+Quais os principais modelos de banco de dados?,0.9090909090909091,0.9440288444322825,0.16181487094864044,0.9999999999,1.0
+Quais são os três componentes principais de uma base de dados relacional?,0.6666666666666666,0.9999999999999999,0.73323791273077,0.3333333333,1.0
+Quais as vantagens da flexibilidade das bases relacionais?,0.8571428571428571,0.0,0.10972196996560053,0.0,1.0
+O que é uma transação e quais são as propriedades ACID listadas?,0.45454545454545453,0.5724409268705403,0.7487594616547604,0.9999999999666667,1.0
+O que significa atomicidade em uma transação?,0.5384615384615384,0.6823849349035865,0.09869212577576304,0.9999999999,1.0
+O que significa consistência em uma transação?,1.0,0.8672823077742741,0.9419768418729009,0.249999999975,1.0
+O que é isolamento no contexto de transações? E durabilidade?,1.0,0.7962211780015015,0.6026766300803964,0.699999999965,1.0
+O que é controle de concorrência e qual a principal propriedade relacionada à execução?,1.0,0.3834678483927147,0.9471534288551405,0.9999999999,1.0
+Que medida é recomendada para reduzir o risco de injeção de SQL?,0.0,0.0,0.07045517295808239,0.0,0.0
+O que é uma expressão regular?,1.0,0.9201459165528486,0.23332004077404525,0.99999999995,1.0
+Quais os principais usos de expressões regulares na programação?,0.8571428571428571,0.9893901150191143,0.9064614698486253,0.36666666664833336,0.75
+O que é o FTP e em que protocolo de transporte ele se baseia?,1.0,0.7204213332312482,0.6555479267982481,0.999999999975,1.0
+Quais portas são associadas às conexões de controle e de dados do FTP?,0.0,0.0,0.07326679692555468,0.49999999995,0.6666666666666666
+Qual é a diferença entre os modos ativo e passivo do FTP?,0.5454545454545454,0.9999995755671632,0.14465317661734806,0.0,0.0
+Quais são os modos de transferência de dados FTP?,0.8888888888888888,0.9588001783250254,0.8836283462604393,0.0,0.6666666666666666
+Para que servem os comandos FTP get e put?,1.0,0.754248707458726,0.6663620824332543,0.99999999998,1.0
+Qual a diferença de escopo entre FreeBSD e Linux?,0.8235294117647058,0.868423835881346,0.4155575261171548,0.499999999975,1.0
+O que é o Sistema de Ports do FreeBSD?,1.0,0.9999996619942805,0.5835269742961536,0.9999999999,1.0
+Quais os principais mecanismos de recuperação de bancos de dados?,0.7647058823529411,0.9723300411357134,0.6901865370396174,0.499999999975,1.0
